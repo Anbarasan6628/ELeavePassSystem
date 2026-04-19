@@ -705,126 +705,126 @@ namespace ELeavePass.Infrastructure.Migrations
                         {
                             Id = 1,
                             DepartmentId = 1,
-                            Email = "admin@anna.edu",
+                            Email = "admin@telangana.edu",
                             Name = "Super Admin",
-                            PasswordHash = "$2a$11$C01f2IbMgv57wxYLWqoQmO7twez6UanXM8pXSppr.P/v0at5LCUsq",
+                            PasswordHash = "$2a$11$9cs3oNN2ddHdU/mflCD1du9MScPy6v9eoRXzFs2T6iF1PPMEGYwQm",
                             Role = "Admin"
                         },
                         new
                         {
                             Id = 2,
                             DepartmentId = 1,
-                            Email = "hod.cse@anna.edu",
+                            Email = "hod.cse@telangana.edu",
                             Name = "Dr. R. Prasad",
-                            PasswordHash = "$2a$11$9NVw7624WNF9bLgY8oTi9uBbbUlMwLcjssmg5ANoMikhSyrgW/Aje",
+                            PasswordHash = "$2a$11$kKdxz.lg7G1sxZOk.pvPV.wpRh12XUDiESYrlP57QYaDyApVdc1mW",
                             Role = "HOD"
                         },
                         new
                         {
                             Id = 3,
                             DepartmentId = 2,
-                            Email = "hod.ece@anna.edu",
+                            Email = "hod.ece@telangana.edu",
                             Name = "Dr. S. Meenakshi",
-                            PasswordHash = "$2a$11$DN7N2EIIb78LX/bx1yYMIeKkZtCkYdZcXmcnasrWB2OvYndqILV1W",
+                            PasswordHash = "$2a$11$hKoKJrdRJ1d0TggrBsFGgeHlG5OlE6/5ZUkO6JhdE5h/r2VDYoGPq",
                             Role = "HOD"
                         },
                         new
                         {
                             Id = 4,
                             DepartmentId = 3,
-                            Email = "hod.mech@anna.edu",
+                            Email = "hod.mech@telangana.edu",
                             Name = "Dr. P. Venkatesh",
-                            PasswordHash = "$2a$11$pMBaTJuSYONj/Oml7J6RCeO1hkiRSBzMVrh/3KPpRFYUdqHAQiG9a",
+                            PasswordHash = "$2a$11$Na11k0Hw4e3CAuzkXZrHT.5AUIUsuWntSomUB7uyQuwQmOXo1Fvxy",
                             Role = "HOD"
                         },
                         new
                         {
                             Id = 5,
                             DepartmentId = 4,
-                            Email = "hod.civil@anna.edu",
+                            Email = "hod.civil@telangana.edu",
                             Name = "Dr. K. Ramesh",
-                            PasswordHash = "$2a$11$i698tfdkDPgZ9305HdV/tO6suD3YnqLjURJ4lgXMdBieRjalgBJ7.",
+                            PasswordHash = "$2a$11$zCOFGy1wvMaA5xPduqgOy.8icU10YtQSvPG8bwmiI3mRIH8xGAvgq",
                             Role = "HOD"
                         },
                         new
                         {
                             Id = 6,
                             DepartmentId = 1,
-                            Email = "faculty1@anna.edu",
+                            Email = "faculty1@telangana.edu",
                             Name = "Mrs. K. Shirisha",
-                            PasswordHash = "$2a$11$Fmde0i5kzzcDxbz3zo48Q.gYYPZ8Vf4qSr6Nh4gYmv.eswTahx4Ma",
+                            PasswordHash = "$2a$11$tFDO/pejO76vCkSNMN4FMeMc4W3GEoFmM0tcysUNdgPFfwnusBtei",
                             Role = "Faculty"
                         },
                         new
                         {
                             Id = 7,
                             DepartmentId = 1,
-                            Email = "faculty2@anna.edu",
+                            Email = "faculty2@telangana.edu",
                             Name = "Mr. P. Kumar",
-                            PasswordHash = "$2a$11$8RD1S17aOoUNqlr0QL2f4.s5M56Em6kycupMVZT9xTFdZl/Kom0xq",
+                            PasswordHash = "$2a$11$4YVclK/HQXe5tazx9Hq3w.RcT94ouYGH8d.uzppDENEFO4ztU7Esq",
                             Role = "Faculty"
                         },
                         new
                         {
                             Id = 8,
                             DepartmentId = 2,
-                            Email = "faculty3@anna.edu",
+                            Email = "faculty3@telangana.edu",
                             Name = "Mrs. R. Lakshmi",
-                            PasswordHash = "$2a$11$vPfll2eTsZW.ZMOlkRQqY.4xGUo3PqqBN77O0.SLcQulNF6vOA0qe",
+                            PasswordHash = "$2a$11$TUA8pUa4s.QiXX.JIa2BmulG6f60T8Tk.jDHO5FzFyxJIkJZhI0Me",
                             Role = "Faculty"
                         },
                         new
                         {
                             Id = 9,
                             DepartmentId = 2,
-                            Email = "faculty4@anna.edu",
+                            Email = "faculty4@telangana.edu",
                             Name = "Mr. S. Arun",
-                            PasswordHash = "$2a$11$b4jwuvFftsf261qgr0/At.bqohd/A4DpVWxTx8WG1EzACb.jfaLni",
+                            PasswordHash = "$2a$11$vpRxJ6H/ryUmrdkQteeaM..pduSEEShIvgnLxNKnH6NQU5vuHdOTy",
                             Role = "Faculty"
                         },
                         new
                         {
                             Id = 10,
                             DepartmentId = 1,
-                            Email = "student1@anna.edu",
+                            Email = "student1@telangana.edu",
                             Name = "Bachhu Yogishwar",
-                            PasswordHash = "$2a$11$4dRypxuCl6QcE5cPzGKaU.6vxfQvoUZipr8hPgfM8dwQ/L74pTXf6",
+                            PasswordHash = "$2a$11$4wkyMEu7cn7nxHl.PSleSOWGY6v6rVNdOHF4wimqV8N1wIHo22dNa",
                             Role = "Student"
                         },
                         new
                         {
                             Id = 11,
                             DepartmentId = 1,
-                            Email = "student2@anna.edu",
+                            Email = "student2@telangana.edu",
                             Name = "Boge Shiva Teja",
-                            PasswordHash = "$2a$11$plVqxzQAPYOmCgmOJqQNeeWBlMnMqJqeXHoVHmusLsWlgvUes/L26",
+                            PasswordHash = "$2a$11$Oyjvku2lDORxiajx5NUVAO0YLsvZwOBv2PpFzYgmlpiVk5WjS.cgm",
                             Role = "Student"
                         },
                         new
                         {
                             Id = 12,
                             DepartmentId = 1,
-                            Email = "student3@anna.edu",
+                            Email = "student3@telangana.edu",
                             Name = "Avula Adharsh",
-                            PasswordHash = "$2a$11$sfVgGuTpk2kEbwf9oC/R5O5iiGY84gj4b43pt3YjwYDYTPbXExR5a",
+                            PasswordHash = "$2a$11$kBbawJzIgQaGlTEtwwSS7eP2YYmahzICrvKt35.ko1WGk4vcacFQi",
                             Role = "Student"
                         },
                         new
                         {
                             Id = 13,
                             DepartmentId = 2,
-                            Email = "student4@anna.edu",
+                            Email = "student4@telangana.edu",
                             Name = "Ravi Kumar",
-                            PasswordHash = "$2a$11$CM7tHtke8xrFqp7RYswkPOBpbxOEvSWO1ab/s2vmBFTxu8SkOqPB2",
+                            PasswordHash = "$2a$11$8m8RnWm9IZlU5sNZNkWimuRQx6iLUMqeMSf5ZAXdKUBIEU9toP3AC",
                             Role = "Student"
                         },
                         new
                         {
                             Id = 14,
                             DepartmentId = 3,
-                            Email = "student5@anna.edu",
+                            Email = "student5@telangana.edu",
                             Name = "Kiran Reddy",
-                            PasswordHash = "$2a$11$fqP31HRn9mb4IJnRc0F6Ney6WqXbcQnnUIc7vjxhTzy0tTqDiXqce",
+                            PasswordHash = "$2a$11$OMxLhK1eBt.9.6KR/E4mXut1XkbzK5VSuK7t4zAiISqp2Z13UxhBW",
                             Role = "Student"
                         });
                 });

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "t/3lvnjX24M=",
+  "dgSpecHash": "whPHCg6bclk=",
   "success": true,
-  "projectFilePath": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.API\\ELeavePass.API.csproj",
+  "projectFilePath": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.API\\ELeavePass.API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\anbar\\.nuget\\packages\\bcrypt.net-next\\4.0.3\\bcrypt.net-next.4.0.3.nupkg.sha512",
     "C:\\Users\\anbar\\.nuget\\packages\\bouncycastle.cryptography\\2.2.1\\bouncycastle.cryptography.2.2.1.nupkg.sha512",
@@ -74,9 +74,9 @@
       "code": "NU1902",
       "level": "Warning",
       "message": "Package 'MailKit' 4.3.0 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-9j88-vvj5-vhgr",
-      "projectPath": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.API\\ELeavePass.API.csproj",
+      "projectPath": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.API\\ELeavePass.API.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.API\\ELeavePass.API.csproj",
+      "filePath": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.API\\ELeavePass.API.csproj",
       "libraryId": "MailKit",
       "targetGraphs": [
         "net8.0"

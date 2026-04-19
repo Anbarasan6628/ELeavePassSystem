@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj": {}
+    "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj": {}
   },
   "projects": {
-    "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj": {
+    "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj",
+        "projectUniqueName": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj",
         "projectName": "ELeavePass.Domain",
-        "projectPath": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj",
+        "projectPath": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj",
         "packagesPath": "C:\\Users\\anbar\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Domain\\obj\\",
+        "outputPath": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

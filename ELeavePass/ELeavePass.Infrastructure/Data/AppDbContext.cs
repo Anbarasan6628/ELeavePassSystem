@@ -71,7 +71,7 @@ namespace ELeavePass.Infrastructure.Data
                 {
                     Id = 1,
                     Name = "Super Admin",
-                    Email = "admin@anna.edu",
+                    Email = "admin@telangana.edu",
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin@123"),
                     Role = "Admin",
                     DepartmentId = 1
@@ -82,7 +82,7 @@ namespace ELeavePass.Infrastructure.Data
                 {
                     Id = 2,
                     Name = "Dr. R. Prasad",
-                    Email = "hod.cse@anna.edu",
+                    Email = "hod.cse@telangana.edu",
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword("Hod@123"),
                     Role = "HOD",
                     DepartmentId = 1
@@ -91,7 +91,7 @@ namespace ELeavePass.Infrastructure.Data
                 {
                     Id = 3,
                     Name = "Dr. S. Meenakshi",
-                    Email = "hod.ece@anna.edu",
+                    Email = "hod.ece@telangana.edu",
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword("Hod@123"),
                     Role = "HOD",
                     DepartmentId = 2
@@ -100,7 +100,7 @@ namespace ELeavePass.Infrastructure.Data
                 {
                     Id = 4,
                     Name = "Dr. P. Venkatesh",
-                    Email = "hod.mech@anna.edu",
+                    Email = "hod.mech@telangana.edu",
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword("Hod@123"),
                     Role = "HOD",
                     DepartmentId = 3
@@ -109,7 +109,7 @@ namespace ELeavePass.Infrastructure.Data
                 {
                     Id = 5,
                     Name = "Dr. K. Ramesh",
-                    Email = "hod.civil@anna.edu",
+                    Email = "hod.civil@telangana.edu",
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword("Hod@123"),
                     Role = "HOD",
                     DepartmentId = 4
@@ -120,7 +120,7 @@ namespace ELeavePass.Infrastructure.Data
                 {
                     Id = 6,
                     Name = "Mrs. K. Shirisha",
-                    Email = "faculty1@anna.edu",
+                    Email = "faculty1@telangana.edu",
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword("Faculty@123"),
                     Role = "Faculty",
                     DepartmentId = 1
@@ -129,7 +129,7 @@ namespace ELeavePass.Infrastructure.Data
                 {
                     Id = 7,
                     Name = "Mr. P. Kumar",
-                    Email = "faculty2@anna.edu",
+                    Email = "faculty2@telangana.edu",
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword("Faculty@123"),
                     Role = "Faculty",
                     DepartmentId = 1
@@ -140,7 +140,7 @@ namespace ELeavePass.Infrastructure.Data
                 {
                     Id = 8,
                     Name = "Mrs. R. Lakshmi",
-                    Email = "faculty3@anna.edu",
+                    Email = "faculty3@telangana.edu",
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword("Faculty@123"),
                     Role = "Faculty",
                     DepartmentId = 2
@@ -149,7 +149,7 @@ namespace ELeavePass.Infrastructure.Data
                 {
                     Id = 9,
                     Name = "Mr. S. Arun",
-                    Email = "faculty4@anna.edu",
+                    Email = "faculty4@telangana.edu",
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword("Faculty@123"),
                     Role = "Faculty",
                     DepartmentId = 2
@@ -160,7 +160,7 @@ namespace ELeavePass.Infrastructure.Data
                 {
                     Id = 10,
                     Name = "Bachhu Yogishwar",
-                    Email = "student1@anna.edu",
+                    Email = "student1@telangana.edu",
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword("Student@123"),
                     Role = "Student",
                     DepartmentId = 1
@@ -169,7 +169,7 @@ namespace ELeavePass.Infrastructure.Data
                 {
                     Id = 11,
                     Name = "Boge Shiva Teja",
-                    Email = "student2@anna.edu",
+                    Email = "student2@telangana.edu",
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword("Student@123"),
                     Role = "Student",
                     DepartmentId = 1
@@ -178,7 +178,7 @@ namespace ELeavePass.Infrastructure.Data
                 {
                     Id = 12,
                     Name = "Avula Adharsh",
-                    Email = "student3@anna.edu",
+                    Email = "student3@telangana.edu",
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword("Student@123"),
                     Role = "Student",
                     DepartmentId = 1
@@ -189,7 +189,7 @@ namespace ELeavePass.Infrastructure.Data
                 {
                     Id = 13,
                     Name = "Ravi Kumar",
-                    Email = "student4@anna.edu",
+                    Email = "student4@telangana.edu",
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword("Student@123"),
                     Role = "Student",
                     DepartmentId = 2
@@ -200,7 +200,7 @@ namespace ELeavePass.Infrastructure.Data
                 {
                     Id = 14,
                     Name = "Kiran Reddy",
-                    Email = "student5@anna.edu",
+                    Email = "student5@telangana.edu",
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword("Student@123"),
                     Role = "Student",
                     DepartmentId = 3

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.API\\ELeavePass.API.csproj": {}
+    "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.API\\ELeavePass.API.csproj": {}
   },
   "projects": {
-    "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.API\\ELeavePass.API.csproj": {
+    "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.API\\ELeavePass.API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.API\\ELeavePass.API.csproj",
+        "projectUniqueName": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.API\\ELeavePass.API.csproj",
         "projectName": "ELeavePass.API",
-        "projectPath": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.API\\ELeavePass.API.csproj",
+        "projectPath": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.API\\ELeavePass.API.csproj",
         "packagesPath": "C:\\Users\\anbar\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.API\\obj\\",
+        "outputPath": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.API\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -33,11 +33,11 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Application\\ELeavePass.Application.csproj": {
-                "projectPath": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Application\\ELeavePass.Application.csproj"
+              "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Application\\ELeavePass.Application.csproj": {
+                "projectPath": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Application\\ELeavePass.Application.csproj"
               },
-              "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Infrastructure\\ELeavePass.Infrastructure.csproj": {
-                "projectPath": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Infrastructure\\ELeavePass.Infrastructure.csproj"
+              "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Infrastructure\\ELeavePass.Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Infrastructure\\ELeavePass.Infrastructure.csproj"
               }
             }
           }
@@ -104,14 +104,14 @@
         }
       }
     },
-    "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Application\\ELeavePass.Application.csproj": {
+    "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Application\\ELeavePass.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Application\\ELeavePass.Application.csproj",
+        "projectUniqueName": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Application\\ELeavePass.Application.csproj",
         "projectName": "ELeavePass.Application",
-        "projectPath": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Application\\ELeavePass.Application.csproj",
+        "projectPath": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Application\\ELeavePass.Application.csproj",
         "packagesPath": "C:\\Users\\anbar\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Application\\obj\\",
+        "outputPath": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Application\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -133,8 +133,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj": {
-                "projectPath": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj"
+              "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj": {
+                "projectPath": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj"
               }
             }
           }
@@ -174,14 +174,14 @@
         }
       }
     },
-    "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj": {
+    "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj",
+        "projectUniqueName": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj",
         "projectName": "ELeavePass.Domain",
-        "projectPath": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj",
+        "projectPath": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Domain\\ELeavePass.Domain.csproj",
         "packagesPath": "C:\\Users\\anbar\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Domain\\obj\\",
+        "outputPath": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -240,14 +240,14 @@
         }
       }
     },
-    "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Infrastructure\\ELeavePass.Infrastructure.csproj": {
+    "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Infrastructure\\ELeavePass.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Infrastructure\\ELeavePass.Infrastructure.csproj",
+        "projectUniqueName": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Infrastructure\\ELeavePass.Infrastructure.csproj",
         "projectName": "ELeavePass.Infrastructure",
-        "projectPath": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Infrastructure\\ELeavePass.Infrastructure.csproj",
+        "projectPath": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Infrastructure\\ELeavePass.Infrastructure.csproj",
         "packagesPath": "C:\\Users\\anbar\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Infrastructure\\obj\\",
+        "outputPath": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -269,8 +269,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Application\\ELeavePass.Application.csproj": {
-                "projectPath": "C:\\Users\\anbar\\Project\\ELeavePass\\ELeavePass\\ELeavePass.Application\\ELeavePass.Application.csproj"
+              "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Application\\ELeavePass.Application.csproj": {
+                "projectPath": "C:\\Users\\anbar\\Project\\ELeavePassSystem\\ELeavePass\\ELeavePass.Application\\ELeavePass.Application.csproj"
               }
             }
           }
