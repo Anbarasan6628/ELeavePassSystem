@@ -1,0 +1,423 @@
+<app-dashboard-layout pageTitle="Admin Dashboard" [navItems]="navItems">
+
+  @if (successMsg) {
+    <div class="alert alert-success">
+      <mat-icon>check_circle</mat-icon> {{ successMsg }}
+    </div>
+  }
+
+  <!-- Top action bar -->
+  <div class="action-bar">
+    <div class="view-tabs">
+      <button class="view-tab" [class.active]="activeView === 'overview'"
+        (click)="activeView = 'overview'">
+        <mat-icon>dashboard</mat-icon> Overview
+      </button>
+      <button class="view-tab" [class.active]="activeView === 'students'"
+        (click)="activeView = 'students'">
+        <mat-icon>people</mat-icon> Students
+      </button>
+    </div>
+    <button mat-raised-button class="btn-navy"
+      (click)="openAddStudent()">
+      <mat-icon>person_add</mat-icon>
+      Add Student
+    </button>
+  </div>
+
+  <!-- ==================== OVERVIEW VIEW ==================== -->
+  @if (activeView === 'overview') {
+
+    <!-- Metrics -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-icon blue"><mat-icon>people</mat-icon></div>
+        <div class="metric-body">
+          <div class="metric-label">Total students</div>
+          <div class="metric-value">{{ totalStudents }}</div>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon green"><mat-icon>person</mat-icon></div>
+        <div class="metric-body">
+          <div class="metric-label">Total faculty</div>
+          <div class="metric-value">{{ totalFaculty }}</div>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon amber"><mat-icon>manage_accounts</mat-icon></div>
+        <div class="metric-body">
+          <div class="metric-label">Total HODs</div>
+          <div class="metric-value">{{ totalHOD }}</div>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon purple"><mat-icon>account_tree</mat-icon></div>
+        <div class="metric-body">
+          <div class="metric-label">Departments</div>
+          <div class="metric-value">{{ departments.length }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hierarchy -->
+    <div class="card mt-16">
+      <div class="card-header">
+        <h3>Department hierarchy</h3>
+        <span class="hint-text">Department → HOD → Faculty → Students</span>
+      </div>
+      <div class="card-body">
+        <div class="hierarchy-wrap">
+          @for (dept of hierarchy; track dept.id) {
+            <div class="dept-block">
+
+              <!-- Department node -->
+              <div class="h-node dept-node">
+                <div class="h-node-icon dept-icon">
+                  <mat-icon>account_tree</mat-icon>
+                </div>
+                <div class="h-node-info">
+                  <div class="h-node-title">{{ dept.name }}</div>
+                  <div class="h-node-sub">Department</div>
+                </div>
+              </div>
+
+              <div class="h-connector v"></div>
+
+              <!-- HOD node -->
+              @if (dept.hod) {
+                <div class="h-node hod-node">
+                  <div class="h-node-icon hod-icon">
+                    <mat-icon>manage_accounts</mat-icon>
+                  </div>
+                  <div class="h-node-info">
+                    <div class="h-node-title">{{ dept.hod.name }}</div>
+                    <div class="h-node-sub">HOD</div>
+                  </div>
+                </div>
+              } @else {
+                <div class="h-node empty-node">
+                  <div class="h-node-info">
+                    <div class="h-node-title" style="color:#94a3b8">No HOD assigned</div>
+                  </div>
+                </div>
+              }
+
+              <div class="h-connector v"></div>
+
+              <!-- Faculty row -->
+              <div class="faculty-row">
+                @for (fac of dept.faculties; track fac.id) {
+                  <div class="faculty-branch">
+                    <div class="h-connector h"></div>
+                    <div class="h-node fac-node">
+                      <div class="h-node-icon fac-icon">
+                        <mat-icon>person</mat-icon>
+                      </div>
+                      <div class="h-node-info">
+                        <div class="h-node-title">{{ fac.name }}</div>
+                        <div class="h-node-sub">Faculty · {{ fac.students?.length || 0 }} students</div>
+                      </div>
+                    </div>
+                    <!-- Students under faculty -->
+                    @if (fac.students?.length) {
+                      <div class="student-chips">
+                        @for (st of fac.students; track st.id) {
+                          <span class="student-chip"
+                            [matTooltip]="st.rollNumber">
+                            {{ st.name }}
+                          </span>
+                        }
+                      </div>
+                    }
+                  </div>
+                }
+                @if (!dept.faculties?.length) {
+                  <div class="h-node empty-node">
+                    <div class="h-node-info">
+                      <div class="h-node-title" style="color:#94a3b8">
+                        No faculty assigned
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- ==================== STUDENTS VIEW ==================== -->
+  @if (activeView === 'students') {
+
+    <!-- Search + filter bar -->
+    <div class="search-bar-wrap">
+      <div class="search-input-wrap">
+        <mat-icon class="search-icon">search</mat-icon>
+        <input class="search-input"
+          [(ngModel)]="searchQuery"
+          (ngModelChange)="onSearch()"
+          placeholder="Search by name, roll number or email..." />
+        @if (searchQuery) {
+          <button class="clear-btn" (click)="searchQuery=''; onSearch()">
+            <mat-icon>close</mat-icon>
+          </button>
+        }
+      </div>
+      <div class="dept-filter-chips">
+        <button class="dept-chip" [class.active]="!selectedDeptId"
+          (click)="onDeptFilter(null)">All</button>
+        @for (d of departments; track d.id) {
+          <button class="dept-chip" [class.active]="selectedDeptId === d.id"
+            (click)="onDeptFilter(d.id)">{{ d.name }}</button>
+        }
+      </div>
+    </div>
+
+    <!-- HOD info for selected dept -->
+    @if (selectedDeptId && hodByDept) {
+      <div class="dept-info-bar">
+        <mat-icon>manage_accounts</mat-icon>
+        <span>HOD: <strong>{{ hodByDept.name }}</strong></span>
+        <span class="sep">·</span>
+        <span>{{ filteredStudents.length }} students</span>
+      </div>
+    }
+
+    <!-- Students table -->
+    <div class="card mt-16">
+      <div class="card-header">
+        <h3>
+          Students
+          @if (selectedDeptId) {
+            <span class="dept-tag">
+              {{ getDeptName(selectedDeptId) }}
+            </span>
+          }
+        </h3>
+        <button mat-icon-button (click)="loadAll()" matTooltip="Refresh">
+          <mat-icon>refresh</mat-icon>
+        </button>
+      </div>
+      <div class="card-body p-0">
+        @if (isLoading) {
+          <div class="loading-row"><mat-spinner diameter="24"></mat-spinner></div>
+        } @else if (!filteredStudents.length) {
+          <div class="empty-state p-24">
+            <mat-icon>people_outline</mat-icon>
+            <p>No students found</p>
+          </div>
+        } @else {
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Roll No</th>
+                  <th>Email</th>
+                  <th>Year</th>
+                  <th>Department</th>
+                  <th>Guardian</th>
+                  <th>Phone</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (s of filteredStudents; track s.id; let i = $index) {
+                  <tr>
+                    <td class="muted">{{ i + 1 }}</td>
+                    <td>
+                      <div class="student-name-cell">
+                        <div class="name-avatar">
+                          {{ s.name.charAt(0) }}
+                        </div>
+                        <div>
+                          <div class="name-primary">{{ s.name }}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="mono">{{ s.rollNumber }}</span></td>
+                    <td class="muted">{{ s.email }}</td>
+                    <td>
+                      <span class="year-badge">Year {{ s.year }}</span>
+                    </td>
+                    <td class="muted">{{ getDeptName(s.departmentId) }}</td>
+                    <td>{{ s.guardianName }}</td>
+                    <td class="mono muted">{{ s.guardianPhone }}</td>
+                    <td>
+                      <div class="action-btns">
+                        <button mat-icon-button class="btn-edit"
+                          (click)="openEditStudent(s)"
+                          matTooltip="Edit student">
+                          <mat-icon>edit</mat-icon>
+                        </button>
+                        <button mat-icon-button class="btn-delete"
+                          (click)="deleteStudent(s.id)"
+                          matTooltip="Delete student">
+                          <mat-icon>delete_outline</mat-icon>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- ==================== ADD / EDIT STUDENT ==================== -->
+  @if (activeView === 'add-student') {
+    <div class="card">
+      <div class="card-header">
+        <h3>{{ editingStudent ? 'Edit student' : 'Add new student' }}</h3>
+        <button mat-stroked-button (click)="activeView = 'students'">
+          <mat-icon>arrow_back</mat-icon> Back
+        </button>
+      </div>
+      <div class="card-body">
+        <form [formGroup]="studentForm" (ngSubmit)="submitStudent()">
+          <div class="form-section-title">Personal details</div>
+          <div class="form-grid">
+
+            <mat-form-field appearance="outline">
+              <mat-label>Full name</mat-label>
+              <input matInput formControlName="name"
+                placeholder="Student full name" />
+              @if (studentForm.get('name')?.touched &&
+                   studentForm.get('name')?.hasError('required')) {
+                <mat-error>Name is required</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Email address</mat-label>
+              <input matInput formControlName="email"
+                type="email" placeholder="student@anna.edu" />
+              @if (studentForm.get('email')?.touched &&
+                   studentForm.get('email')?.hasError('email')) {
+                <mat-error>Enter a valid email</mat-error>
+              }
+            </mat-form-field>
+
+            @if (!editingStudent) {
+              <mat-form-field appearance="outline">
+                <mat-label>Password</mat-label>
+                <input matInput formControlName="password"
+                  type="password" placeholder="Min 6 characters" />
+                @if (studentForm.get('password')?.touched &&
+                     studentForm.get('password')?.hasError('minlength')) {
+                  <mat-error>Minimum 6 characters required</mat-error>
+                }
+              </mat-form-field>
+            }
+
+          </div>
+
+          <div class="form-section-title">Academic details</div>
+          <div class="form-grid">
+
+            <mat-form-field appearance="outline">
+              <mat-label>Roll number</mat-label>
+              <input matInput formControlName="rollNumber"
+                placeholder="e.g. 236260903L"
+                (input)="onRollInput($event)" maxlength="15" />
+              <mat-hint>Uppercase letters and numbers only</mat-hint>
+              @if (studentForm.get('rollNumber')?.touched &&
+                   studentForm.get('rollNumber')?.hasError('pattern')) {
+                <mat-error>Only uppercase letters and numbers allowed</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Year of study</mat-label>
+              <mat-select formControlName="year">
+                @for (y of years; track y) {
+                  <mat-option [value]="y">Year {{ y }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Department</mat-label>
+              <mat-select formControlName="departmentId">
+                @for (d of departments; track d.id) {
+                  <mat-option [value]="d.id">{{ d.name }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Assign faculty</mat-label>
+              <mat-select formControlName="facultyId">
+                <mat-option [value]="null">— No faculty —</mat-option>
+                @for (f of facultyList; track f.id) {
+                  <mat-option [value]="f.id">{{ f.name }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+          </div>
+
+          <div class="form-section-title">Guardian details</div>
+          <div class="form-grid">
+
+            <mat-form-field appearance="outline">
+              <mat-label>Guardian name</mat-label>
+              <input matInput formControlName="guardianName" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Guardian email</mat-label>
+              <input matInput formControlName="guardianEmail"
+                type="email" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Guardian phone</mat-label>
+              <input matInput formControlName="guardianPhone"
+                placeholder="10 digit mobile number"
+                (input)="onPhoneInput($event)" maxlength="10" />
+              @if (studentForm.get('guardianPhone')?.touched &&
+                   studentForm.get('guardianPhone')?.hasError('pattern')) {
+                <mat-error>Enter valid 10 digit mobile number</mat-error>
+              }
+            </mat-form-field>
+
+          </div>
+
+          @if (errorMsg) {
+            <div class="alert alert-danger">
+              <mat-icon>error_outline</mat-icon> {{ errorMsg }}
+            </div>
+          }
+
+          <div class="form-actions">
+            <button mat-stroked-button type="button"
+              (click)="activeView = 'students'">
+              Cancel
+            </button>
+            <button mat-raised-button class="btn-navy"
+              type="submit"
+              [disabled]="studentForm.invalid || submitLoading">
+              @if (submitLoading) {
+                <mat-spinner diameter="18"></mat-spinner>
+              } @else {
+                <mat-icon>{{ editingStudent ? 'save' : 'person_add' }}</mat-icon>
+                {{ editingStudent ? 'Update Student' : 'Create Student' }}
+              }
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  }
+
+</app-dashboard-layout>

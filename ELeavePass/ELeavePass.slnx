@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ELeavePass.API/ELeavePass.API.csproj" />
+  <Project Path="ELeavePass.Application/ELeavePass.Application.csproj" />
+  <Project Path="ELeavePass.Domain/ELeavePass.Domain.csproj" />
+  <Project Path="ELeavePass.Infrastructure/ELeavePass.Infrastructure.csproj" />
+</Solution>

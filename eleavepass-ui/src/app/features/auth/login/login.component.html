@@ -1,0 +1,90 @@
+<div class="login-wrapper">
+    <div class="left-panel">
+        <div class="dot-grid"></div>
+        <div class="left-content">
+            <div class="au-crest">AU</div>
+            <div class="uni-name">Telungana University</div>
+            <div class="est">Est. 1978 · Chennai, Tamil Nadu</div>
+            <div class="divider"></div>
+            <div class="system-name">E-Leave Pass System</div>
+            <ul class="features">
+                <li><span class="check">✓</span> Digital gate pass requests</li>
+                <li><span class="check">✓</span> Faculty & HOD approvals</li>
+                <li><span class="check">✓</span> SMS & email notifications</li>
+                <li><span class="check">✓</span> Attendance tracking</li>
+                <li><span class="check">✓</span> Guardian notifications</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="right-panel">
+        <div class="form-container">
+            <div class="brand-badge">Telungana University Portal</div>
+            <h1 class="welcome">Sign in</h1>
+            <p class="sub">Enter your credentials to access your dashboard</p>
+
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                <label class="field-label">Email address</label>
+                <mat-form-field appearance="outline" class="full-width">
+                    <input matInput formControlName="email" type="email" placeholder="you@anna.edu" />
+                    <mat-icon matSuffix>mail_outline</mat-icon>
+                    @if (loginForm.get('email')?.touched &&
+                    loginForm.get('email')?.hasError('required')) {
+                    <mat-error>Email is required</mat-error>
+                    }
+                    @if (loginForm.get('email')?.hasError('email')) {
+                    <mat-error>Enter a valid email</mat-error>
+                    }
+                </mat-form-field>
+
+                <label class="field-label" style="margin-top:8px">Password</label>
+                <mat-form-field appearance="outline" class="full-width">
+                    <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'"
+                        placeholder="Enter your password" />
+                    <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+                        <mat-icon>
+                            {{ hidePassword ? 'visibility_off' : 'visibility' }}
+                        </mat-icon>
+                    </button>
+                    @if (loginForm.get('password')?.touched &&
+                    loginForm.get('password')?.hasError('required')) {
+                    <mat-error>Password is required</mat-error>
+                    }
+                </mat-form-field>
+
+                @if (errorMsg) {
+                <div class="error-banner">
+                    <mat-icon style="font-size:16px;width:16px;height:16px">
+                        error_outline
+                    </mat-icon>
+                    {{ errorMsg }}
+                </div>
+                }
+
+                <button mat-raised-button class="login-btn" type="submit" [disabled]="isLoading || loginForm.invalid">
+                    @if (isLoading) {
+                    <mat-spinner diameter="20" color="accent"></mat-spinner>
+                    } @else {
+                    <span class="btn-inner">
+                        Sign in
+                        <span class="material-icons">arrow_forward</span>
+                    </span>
+                    }
+                </button>
+            </form>
+
+            <div class="divider-row"><span>Login roles</span></div>
+
+            <div class="role-chips">
+                <span class="chip admin">Admin</span>
+                <span class="chip hod">HOD</span>
+                <span class="chip faculty">Faculty</span>
+                <span class="chip student">Student</span>
+            </div>
+
+            <div class="footer-text">
+                Telungana University E-Leave Pass System &copy; 2024
+            </div>
+        </div>
+    </div>
+</div>

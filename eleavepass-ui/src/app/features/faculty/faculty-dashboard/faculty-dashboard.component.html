@@ -1,0 +1,106 @@
+<app-dashboard-layout pageTitle="Faculty Dashboard" [navItems]="navItems">
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-icon amber"><mat-icon>pending_actions</mat-icon></div>
+      <div class="metric-body">
+        <div class="metric-label">Pending requests</div>
+        <div class="metric-value text-warning">{{ pendingPasses.length }}</div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon red"><mat-icon>warning</mat-icon></div>
+      <div class="metric-body">
+        <div class="metric-label">High alert</div>
+        <div class="metric-value text-danger">
+          {{ getHighAlertCount() }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-16">
+    <div class="card-header">
+      <h3>Pending student requests</h3>
+      <button mat-icon-button (click)="loadPending()">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+    <div class="card-body p-0">
+      @if (isLoading) {
+        <div class="loading-row"><mat-spinner diameter="24"></mat-spinner></div>
+      } @else if (!pendingPasses.length) {
+        <div class="empty-state p-24">
+          <mat-icon>check_circle_outline</mat-icon>
+          <p>No pending requests</p>
+        </div>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Roll No</th>
+                <th>Reason</th>
+                <th>Leave Date</th>
+                <th>Attendance</th>
+                <th>Alert</th>
+                <th>Remark</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of pendingPasses; track p.id) {
+                <tr [class.high-alert-row]="p.isHighAlert">
+                  <td><strong>{{ p.studentName }}</strong></td>
+                  <td class="mono">{{ p.rollNumber }}</td>
+                  <td>{{ p.reason }}</td>
+                  <td>{{ p.leaveDate | date:'dd MMM yyyy' }}</td>
+                  <td>
+                    <span class="badge"
+                      [class]="getAttBadge(p.attendancePercentage)">
+                      {{ p.attendancePercentage }}%
+                    </span>
+                  </td>
+                  <td>
+                    @if (p.isHighAlert) {
+                      <span class="alert-chip">
+                        <mat-icon style="font-size:14px;
+                          width:14px;height:14px">warning</mat-icon>
+                        High Alert
+                      </span>
+                    } @else {
+                      <span class="ok-chip">OK</span>
+                    }
+                  </td>
+                  <td>
+                    <input class="remark-input"
+                      placeholder="Add remark..."
+                      [(ngModel)]="remarkInputs[p.id]" />
+                  </td>
+                  <td>
+                    <div class="action-btns">
+                      @if (actionLoading === p.id) {
+                        <mat-spinner diameter="20"></mat-spinner>
+                      } @else {
+                        <button mat-stroked-button class="btn-approve"
+                          (click)="takeAction(p.id, 'Approved')">
+                          Approve
+                        </button>
+                        <button mat-stroked-button class="btn-reject"
+                          (click)="takeAction(p.id, 'Rejected')">
+                          Reject
+                        </button>
+                      }
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </div>
+
+</app-dashboard-layout>

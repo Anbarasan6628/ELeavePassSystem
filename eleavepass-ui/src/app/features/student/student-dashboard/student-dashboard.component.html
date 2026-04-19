@@ -1,0 +1,189 @@
+<app-dashboard-layout pageTitle="Student Dashboard" [navItems]="navItems">
+
+  @if (successMsg) {
+    <div class="alert alert-success">
+      <mat-icon>check_circle</mat-icon> {{ successMsg }}
+    </div>
+  }
+
+  <!-- Metrics -->
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-icon blue">
+        <mat-icon>school</mat-icon>
+      </div>
+      <div class="metric-body">
+        <div class="metric-label">Attendance</div>
+        <div class="metric-value"
+          [class.text-success]="overallAttendance >= 75"
+          [class.text-danger]="overallAttendance < 75">
+          {{ overallAttendance }}%
+        </div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon purple">
+        <mat-icon>assignment</mat-icon>
+      </div>
+      <div class="metric-body">
+        <div class="metric-label">Total Requests</div>
+        <div class="metric-value">{{ totalRequests }}</div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon green">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+      <div class="metric-body">
+        <div class="metric-label">Approved</div>
+        <div class="metric-value text-success">{{ approvedCount }}</div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon amber">
+        <mat-icon>pending</mat-icon>
+      </div>
+      <div class="metric-body">
+        <div class="metric-label">Pending</div>
+        <div class="metric-value text-warning">{{ pendingCount }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- Attendance Card -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Attendance by subject</h3>
+      </div>
+      <div class="card-body">
+        @if (studentDetail?.attendance?.length) {
+          @for (sub of studentDetail.attendance; track sub.subject) {
+            <div class="subject-row">
+              <div class="subject-info">
+                <span class="subject-name">{{ sub.subject }}</span>
+                <span class="subject-pct"
+                  [class.text-success]="sub.percentage >= 75"
+                  [class.text-danger]="sub.percentage < 75">
+                  {{ sub.percentage }}%
+                </span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill"
+                  [style.width.%]="sub.percentage"
+                  [class.fill-success]="sub.percentage >= 75"
+                  [class.fill-warning]="sub.percentage >= 60 && sub.percentage < 75"
+                  [class.fill-danger]="sub.percentage < 60">
+                </div>
+              </div>
+            </div>
+          }
+        } @else {
+          <div class="empty-state">No attendance records yet</div>
+        }
+      </div>
+    </div>
+
+    <!-- Request Form -->
+    <div class="card">
+      <div class="card-header">
+        <h3>New gate pass request</h3>
+        <button mat-stroked-button class="btn-navy"
+          (click)="showForm = !showForm">
+          <mat-icon>{{ showForm ? 'close' : 'add' }}</mat-icon>
+          {{ showForm ? 'Cancel' : 'New Request' }}
+        </button>
+      </div>
+      @if (showForm) {
+        <div class="card-body">
+          <form [formGroup]="requestForm" (ngSubmit)="submitRequest()">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Reason</mat-label>
+              <mat-select formControlName="reason">
+                @for (r of reasons; track r) {
+                  <mat-option [value]="r">{{ r }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Destination</mat-label>
+              <input matInput formControlName="destination"
+                placeholder="Hospital, Bank, etc." />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Leave date</mat-label>
+              <input matInput [matDatepicker]="picker"
+                formControlName="leaveDate" [min]="minDate" />
+              <mat-datepicker-toggle matSuffix [for]="picker" />
+              <mat-datepicker #picker />
+            </mat-form-field>
+
+            @if (errorMsg) {
+              <div class="alert alert-danger">{{ errorMsg }}</div>
+            }
+
+            <button mat-raised-button class="btn-navy-full"
+              type="submit"
+              [disabled]="requestForm.invalid || submitLoading">
+              @if (submitLoading) {
+                <mat-spinner diameter="18"></mat-spinner>
+              } @else {
+                Submit Request
+              }
+            </button>
+          </form>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Requests Table -->
+  <div class="card mt-16">
+    <div class="card-header">
+      <h3>My gate pass history</h3>
+    </div>
+    <div class="card-body p-0">
+      @if (isLoading) {
+        <div class="loading-row"><mat-spinner diameter="24"></mat-spinner></div>
+      } @else if (!passes.length) {
+        <div class="empty-state p-24">No requests yet</div>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Reason</th>
+                <th>Destination</th>
+                <th>Leave Date</th>
+                <th>Requested</th>
+                <th>Status</th>
+                <th>Remark</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of passes; track p.id; let i = $index) {
+                <tr>
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ p.reason }}</td>
+                  <td>{{ p.destination }}</td>
+                  <td>{{ p.leaveDate | date:'dd MMM yyyy' }}</td>
+                  <td>{{ p.requestDate | date:'dd MMM yyyy' }}</td>
+                  <td>
+                    <span class="badge" [class]="getStatusClass(p.status)">
+                      {{ getStatusLabel(p.status) }}
+                    </span>
+                  </td>
+                  <td>{{ p.hodRemark || p.facultyRemark || '—' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </div>
+
+</app-dashboard-layout>
