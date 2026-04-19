@@ -38,7 +38,7 @@ A digital gate pass management system for college students built with **Angular*
 - BCrypt Password Hashing
 
 **Frontend**
-- Angular 17+ (Standalone Components)
+- Angular 21 (Standalone Components)
 - Angular Material UI
 - SCSS
 - RxJS
@@ -53,7 +53,7 @@ Make sure these are installed before running `setup.bat`:
 |------|---------|----------|
 | .NET SDK | 8.0+ | https://dotnet.microsoft.com/download |
 | Node.js | 18+ | https://nodejs.org |
-| Angular CLI | 17+ | `npm install -g @angular/cli` |
+| Angular CLI | 21 | `npm install -g @angular/cli` |
 | Git | Any | https://git-scm.com |
 
 ---

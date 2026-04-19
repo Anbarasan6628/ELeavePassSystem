@@ -302,7 +302,6 @@ C:\Users\anbar\Project\ELeavePassSystem\ELeavePass\ELeavePass.API\obj\Debug\net8
 C:\Users\anbar\Project\ELeavePassSystem\ELeavePass\ELeavePass.API\obj\Debug\net8.0\staticwebassets.development.json
 C:\Users\anbar\Project\ELeavePassSystem\ELeavePass\ELeavePass.API\obj\Debug\net8.0\staticwebassets.build.endpoints.json
 C:\Users\anbar\Project\ELeavePassSystem\ELeavePass\ELeavePass.API\obj\Debug\net8.0\swae.build.ex.cache
-C:\Users\anbar\Project\ELeavePassSystem\ELeavePass\ELeavePass.API\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 C:\Users\anbar\Project\ELeavePassSystem\ELeavePass\ELeavePass.API\obj\Debug\net8.0\ELeavePa.06B065D1.Up2Date
 C:\Users\anbar\Project\ELeavePassSystem\ELeavePass\ELeavePass.API\obj\Debug\net8.0\ELeavePass.API.dll
 C:\Users\anbar\Project\ELeavePassSystem\ELeavePass\ELeavePass.API\obj\Debug\net8.0\refint\ELeavePass.API.dll

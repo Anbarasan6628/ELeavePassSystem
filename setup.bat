@@ -9,7 +9,7 @@ echo ============================================================
 echo.
 
 :: ── Check .NET ──────────────────────────────────────────────
-echo [1/5] Checking .NET SDK...
+echo [1/6] Checking .NET SDK...
 dotnet --version >nul 2>&1
 IF %ERRORLEVEL% NEQ 0 (
     echo [ERROR] .NET SDK not found.
@@ -21,7 +21,7 @@ FOR /F "tokens=*" %%i IN ('dotnet --version') DO echo       Found .NET %%i
 
 :: ── Check Node ──────────────────────────────────────────────
 echo.
-echo [2/5] Checking Node.js...
+echo [2/6] Checking Node.js...
 node --version >nul 2>&1
 IF %ERRORLEVEL% NEQ 0 (
     echo [ERROR] Node.js not found.
@@ -33,8 +33,8 @@ FOR /F "tokens=*" %%i IN ('node --version') DO echo       Found Node %%i
 
 :: ── Check Angular CLI ───────────────────────────────────────
 echo.
-echo [3/5] Checking Angular CLI...
-ng version >nul 2>&1
+echo [3/6] Checking Angular CLI...
+where ng >nul 2>&1
 IF %ERRORLEVEL% NEQ 0 (
     echo       Angular CLI not found. Installing globally...
     npm install -g @angular/cli
@@ -43,12 +43,36 @@ IF %ERRORLEVEL% NEQ 0 (
         pause
         exit /b 1
     )
+    echo       Angular CLI installed successfully.
+) ELSE (
+    echo       Angular CLI already installed.
 )
-echo       Angular CLI ready.
 
-:: ── Restore .NET packages ───────────────────────────────────
+:: ── Check dotnet-ef tool ─────────────────────────────────────
 echo.
-echo [4/6] Restoring .NET packages...
+echo [4/6] Checking dotnet-ef tool...
+dotnet ef --version >nul 2>&1
+IF %ERRORLEVEL% NEQ 0 (
+    echo       dotnet-ef not found. Installing...
+    dotnet tool install --global dotnet-ef
+    IF %ERRORLEVEL% NEQ 0 (
+        echo       Updating existing dotnet-ef...
+        dotnet tool update --global dotnet-ef
+    )
+)
+echo       dotnet-ef ready.
+
+:: ── Restore .NET packages and run migrations ─────────────────
+echo.
+echo [5/6] Restoring .NET packages and applying migrations...
+
+IF NOT EXIST "ELeavePass" (
+    echo [ERROR] ELeavePass folder not found. Make sure you are running
+    echo         this bat file from the repo root folder.
+    pause
+    exit /b 1
+)
+
 cd ELeavePass
 dotnet restore
 IF %ERRORLEVEL% NEQ 0 (
@@ -59,14 +83,9 @@ IF %ERRORLEVEL% NEQ 0 (
 )
 echo       .NET packages restored.
 
-:: ── Run EF Migrations ───────────────────────────────────────
-echo.
-echo [5/6] Applying database migrations...
 dotnet ef database update --project ELeavePass.Infrastructure --startup-project ELeavePass.API
 IF %ERRORLEVEL% NEQ 0 (
     echo [ERROR] Database migration failed.
-    echo         Make sure dotnet-ef tool is installed:
-    echo         dotnet tool install --global dotnet-ef
     cd ..
     pause
     exit /b 1
@@ -77,12 +96,31 @@ cd ..
 :: ── Install Angular dependencies ────────────────────────────
 echo.
 echo [6/6] Installing Angular dependencies...
-cd ELeavePassUI
-npm install
+
+IF NOT EXIST "eleavepass-ui" (
+    echo [ERROR] eleavepass-ui folder not found. Make sure you are running
+    echo         this bat file from the repo root folder.
+    pause
+    exit /b 1
+)
+
+cd eleavepass-ui
+
+echo       Trying npm install...
+npm install --legacy-peer-deps
 IF %ERRORLEVEL% NEQ 0 (
     echo       Retrying with --force...
     npm install --force
+    IF %ERRORLEVEL% NEQ 0 (
+        echo [ERROR] npm install failed. Try manually:
+        echo         cd eleavepass-ui
+        echo         npm install --force
+        cd ..
+        pause
+        exit /b 1
+    )
 )
+
 cd ..
 echo       Angular dependencies installed.
 

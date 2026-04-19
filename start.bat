@@ -9,7 +9,7 @@ echo ============================================================
 echo.
 
 :: ── Check DB exists (quick reminder) ────────────────────────
-IF NOT EXIST "ELeavePass\ELeavePass.API\eleavepass.db" (
+IF NOT EXIST "ELeavePass\ELeavePass.API\eleave.db" (
     echo [WARNING] Database not found. Have you run setup.bat yet?
     echo           Please run setup.bat first, then re-run start.bat.
     echo.
@@ -19,20 +19,20 @@ IF NOT EXIST "ELeavePass\ELeavePass.API\eleavepass.db" (
 
 :: ── Start Backend ────────────────────────────────────────────
 echo [1/2] Starting .NET API...
-start "ELeavePass API" cmd /k "cd ELeavePass\ELeavePass.API && dotnet run"
+start "ELeavePass API" cmd /k "cd ELeavePass\ELeavePass.API && dotnet run --launch-profile https"
 
 :: Wait for API to initialize
 timeout /t 5 /nobreak >nul
 
 :: ── Start Frontend ───────────────────────────────────────────
 echo [2/2] Starting Angular UI...
-start "ELeavePass UI" cmd /k "cd ELeavePassUI && ng serve --open"
+start "ELeavePass UI" cmd /k "cd eleavepass-ui && ng serve --open"
 
 :: ── Info ─────────────────────────────────────────────────────
 echo.
 echo ============================================================
-echo   Backend  : http://localhost:5000  (or https://7000)
-echo   Frontend : http://localhost:4200  (opens automatically)
+echo   Backend  : https://localhost:44347  (or https://44347)
+echo   Frontend : https://localhost:4200  (opens automatically)
 echo.
 echo   Login    : admin@telangana.edu
 echo   Password : Admin@123
